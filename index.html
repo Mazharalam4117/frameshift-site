@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRAMESHIFT — Motion Design for Games</title>
+<meta name="description" content="FRAMESHIFT is a motion design studio for games: trailers, UI animation, cinematics and broadcast packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0B0D; --surface:#131316; --line:#232328; --text:#FFFFFF; --muted:#9CA0A8; --accent:#A6FF3D;
+  --sp1:4px; --sp2:8px; --sp3:16px; --sp4:24px; --sp5:32px;
+  --ease:cubic-bezier(.22,1,.36,1); --fast:150ms; --enter:300ms;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--sp4)}
+@media(min-width:900px){.wrap{padding:0 var(--sp5)}}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(11,11,13,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.08em;font-size:15px}
+.logo svg{display:block}
+nav.links{display:flex;gap:var(--sp4)}
+nav.links a{color:var(--muted);font-size:14px;font-weight:500;transition:color var(--fast) var(--ease)}
+nav.links a:hover,nav.links a:focus-visible{color:var(--text)}
+@media(max-width:700px){nav.links{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:8px;font-weight:600;font-size:14px;padding:10px 20px;transition:transform var(--fast) var(--ease),background var(--fast) var(--ease),border-color var(--fast) var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn-accent{background:var(--accent);color:#0B0B0D}
+.btn-accent:hover{background:#BCFF66}
+.btn-ghost{border:1px solid var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--muted)}
+/* hero */
+.hero{position:relative;padding:calc(64px + 96px) 0 96px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.25;mask-image:linear-gradient(#000 60%,transparent)}
+.hero .wrap{position:relative}
+.kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.kicker i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;animation:pulse 2s var(--ease) infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+h1{font-size:clamp(44px,9vw,104px);font-weight:900;letter-spacing:-.03em;line-height:1.02;margin:24px 0 0;max-width:14ch}
+h1 .w{display:inline-block;opacity:0;transform:translateY(28px);transition:opacity var(--enter) var(--ease),transform var(--enter) var(--ease);transition-delay:calc(var(--i)*70ms)}
+h1 .w.accent{color:var(--accent)}
+.loaded h1 .w{opacity:1;transform:none}
+.sub{color:var(--muted);font-size:clamp(16px,2.2vw,20px);max-width:52ch;margin:24px 0 32px;opacity:0;transform:translateY(16px);transition:all var(--enter) var(--ease) 260ms}
+.loaded .sub{opacity:1;transform:none}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap;opacity:0;transform:translateY(16px);transition:all var(--enter) var(--ease) 380ms}
+.loaded .cta-row{opacity:1;transform:none}
+.eq{display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:64px;opacity:0;transition:opacity var(--enter) var(--ease) 500ms}
+.loaded .eq{opacity:1}
+.eq span{width:10px;border-radius:4px;background:var(--line);height:20%;animation:eq 1.2s var(--ease) infinite;transform-origin:bottom}
+.eq span:nth-child(3n){background:var(--accent)}
+@keyframes eq{0%,100%{height:20%}35%{height:88%}65%{height:46%}}
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--surface)}
+.marquee-track{display:flex;gap:48px;width:max-content;animation:scroll 28s linear infinite}
+.marquee span{font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+.marquee span b{color:var(--accent);font-weight:700}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:96px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:48px}
+h2{font-size:clamp(28px,4.5vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.sec-head p{color:var(--muted);font-size:15px;max-width:36ch}
+.num{font-size:13px;color:var(--muted);letter-spacing:.12em;font-weight:600}
+/* work */
+.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+@media(max-width:700px){.work-grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:block;transition:transform var(--fast) var(--ease),border-color var(--fast) var(--ease)}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--muted)}
+.card .thumb{overflow:hidden;aspect-ratio:16/9;background:var(--line)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 200ms var(--ease)}
+.card:hover img,.card:focus-visible img{transform:scale(1.04)}
+.card .meta{padding:24px}
+.card .meta h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.card .meta .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.year{font-size:12px;color:var(--muted);font-weight:600}
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media(max-width:1000px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.svc-grid{grid-template-columns:1fr}}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;transition:border-color var(--fast) var(--ease),transform var(--fast) var(--ease)}
+.svc:hover{border-color:var(--muted);transform:translateY(-4px)}
+.svc .ic{width:44px;height:44px;border-radius:10px;background:#1B1B1F;display:grid;place-items:center;margin-bottom:16px}
+.svc h3{font-size:16px;font-weight:700;margin-bottom:8px}
+.svc p{font-size:14px;color:var(--muted)}
+/* process + stats */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.step{display:flex;gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+.step .n{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.08em;min-width:32px}
+.step h3{font-size:17px;font-weight:700;margin-bottom:4px}
+.step p{font-size:14px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left}
+.stat{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--surface)}
+.stat b{display:block;font-size:clamp(32px,5vw,48px);font-weight:900;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--muted)}
+/* banner */
+.banner{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.banner img{width:100%;aspect-ratio:21/9;object-fit:cover}
+.banner .veil{position:absolute;inset:0;background:rgba(11,11,13,.55)}
+.banner .inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:32px;gap:16px}
+/* cta + footer */
+.cta{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:48px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
+.cta h2{max-width:18ch}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a:hover{color:var(--text)}
+/* reveal */
+[data-reveal]{opacity:0;transform:translateY(24px);transition:opacity var(--enter) var(--ease),transform var(--enter) var(--ease);transition-delay:calc(var(--d,0)*60ms)}
+[data-reveal].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  [data-reveal],h1 .w,.sub,.cta-row,.eq{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Frameshift home">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="1" y="1" width="20" height="20" rx="5" stroke="#A6FF3D" stroke-width="2"/><path d="M9 7.5v7l6-3.5-6-3.5z" fill="#FFFFFF"/></svg>
+      FRAMESHIFT
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-accent" href="#contact">Start a project</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker"><i></i>Motion design studio for games</span>
+      <h1 aria-label="Motion that plays.">
+        <span class="w" style="--i:0">Motion</span> <span class="w" style="--i:1">that</span> <span class="w accent" style="--i:2">plays.</span>
+      </h1>
+      <p class="sub">Trailers, cinematics, UI animation and broadcast packages for game studios. Built frame by frame, shipped on deadline.</p>
+      <div class="cta-row">
+        <a class="btn btn-accent" href="#work">See the work</a>
+        <a class="btn btn-ghost" href="#contact">Book a call</a>
+      </div>
+      <div class="eq" aria-hidden="true">
+        <span style="animation-delay:0s"></span><span style="animation-delay:.1s"></span><span style="animation-delay:.25s"></span><span style="animation-delay:.4s"></span><span style="animation-delay:.05s"></span><span style="animation-delay:.3s"></span><span style="animation-delay:.18s"></span><span style="animation-delay:.45s"></span><span style="animation-delay:.12s"></span><span style="animation-delay:.35s"></span><span style="animation-delay:.22s"></span><span style="animation-delay:.02s"></span><span style="animation-delay:.4s"></span><span style="animation-delay:.15s"></span><span style="animation-delay:.28s"></span><span style="animation-delay:.08s"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Game trailers <b>&#9670;</b> UI animation <b>&#9670;</b> Cinematic VFX <b>&#9670;</b> Broadcast packages <b>&#9670;</b> Character rigs <b>&#9670;</b> Logo stings <b>&#9670;</b>&nbsp;</span>
+      <span>Game trailers <b>&#9670;</b> UI animation <b>&#9670;</b> Cinematic VFX <b>&#9670;</b> Broadcast packages <b>&#9670;</b> Character rigs <b>&#9670;</b> Logo stings <b>&#9670;</b>&nbsp;</span>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2>Selected work</h2>
+        <p>Four recent projects. Every frame delivered on schedule.</p>
+      </div>
+      <div class="work-grid">
+        <a class="card" href="#contact" data-reveal style="--d:0">
+          <div class="thumb"><img src="assets/controllers.jpg" alt="Two game controllers lit by blue and green neon light" loading="lazy"></div>
+          <div class="meta">
+            <h3>Neon Circuit</h3>
+            <div class="row"><div class="tags"><span class="tag">Game trailer</span><span class="tag">VFX</span></div><span class="year">2026</span></div>
+          </div>
+        </a>
+        <a class="card" href="#contact" data-reveal style="--d:1">
+          <div class="thumb"><img src="assets/rig.jpg" alt="Liquid-cooled gaming PC interior glowing with RGB components" loading="lazy"></div>
+          <div class="meta">
+            <h3>Ashen Realms</h3>
+            <div class="row"><div class="tags"><span class="tag">Cinematic</span><span class="tag">3D</span></div><span class="year">2026</span></div>
+          </div>
+        </a>
+        <a class="card" href="#contact" data-reveal style="--d:2">
+          <div class="thumb"><img src="assets/duo.jpg" alt="Two players holding controllers in front of a TV screen" loading="lazy"></div>
+          <div class="meta">
+            <h3>Orbit Drift</h3>
+            <div class="row"><div class="tags"><span class="tag">UI animation</span><span class="tag">Motion system</span></div><span class="year">2025</span></div>
+          </div>
+        </a>
+        <a class="card" href="#contact" data-reveal style="--d:3">
+          <div class="thumb"><img src="assets/hero-gamer.jpg" alt="Esports player adjusting a headset in a neon-lit arena" loading="lazy"></div>
+          <div class="meta">
+            <h3>Last Stand</h3>
+            <div class="row"><div class="tags"><span class="tag">Esports</span><span class="tag">Broadcast</span></div><span class="year">2025</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2>Services</h2>
+        <p>One team from storyboard to final delivery.</p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc" data-reveal style="--d:0">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#A6FF3D" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="3" width="18" height="14" rx="3"/><path d="M10 8v4l3.5-2L10 8z" fill="#A6FF3D" stroke="none"/></svg></div>
+          <h3>Game trailers</h3><p>Launch and reveal trailers cut to the beat, from capture to final grade.</p>
+        </div>
+        <div class="svc" data-reveal style="--d:1">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#A6FF3D" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h9M4 11h14M4 16h6"/><path d="M15 5.5v5M12.5 8h5" stroke="#fff"/></svg></div>
+          <h3>UI animation</h3><p>Menus, HUDs and transitions prototyped and shipped with your engine team.</p>
+        </div>
+        <div class="svc" data-reveal style="--d:2">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#A6FF3D" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M11 4v14M4 11h14" stroke="#fff"/></svg></div>
+          <h3>Cinematic VFX</h3><p>In-engine and off-engine effects: particles, skies, impact frames.</p>
+        </div>
+        <div class="svc" data-reveal style="--d:3">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#A6FF3D" stroke-width="1.8" stroke-linecap="round"><path d="M3 8v6M7 5v12M11 9v4M15 3v16M19 8v6"/></svg></div>
+          <h3>Broadcast packages</h3><p>Overlays, lower thirds and stingers for streams and tournaments.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap split">
+      <div>
+        <div class="sec-head" data-reveal>
+          <h2>How we work</h2>
+          <p>Three steps, no surprises.</p>
+        </div>
+        <div class="step" data-reveal style="--d:0"><span class="n">01</span><div><h3>Story &amp; boards</h3><p>We lock the story, style frames and a shot list before anything moves.</p></div></div>
+        <div class="step" data-reveal style="--d:1"><span class="n">02</span><div><h3>Animation</h3><p>Boards become motion. Weekly reviews keep you in the loop, not in the dark.</p></div></div>
+        <div class="step" data-reveal style="--d:2"><span class="n">03</span><div><h3>Delivery</h3><p>Masters in every format your platform needs, plus editable source files.</p></div></div>
+      </div>
+      <div class="stats" data-reveal style="--d:1">
+        <div class="stat"><b data-count="120">0</b><span>Projects shipped</span></div>
+        <div class="stat"><b data-count="34">0</b><span>Game studios served</span></div>
+        <div class="stat"><b data-count="9">0</b><span>Years in motion</span></div>
+        <div class="banner" style="grid-column:1/-1;position:relative">
+          <img src="assets/hero-gamer.jpg" alt="Esports arena lit in pink and blue neon" loading="lazy">
+          <div class="veil"></div>
+          <div class="inner"><span class="num">EST. 2017 &mdash; LAHORE &amp; REMOTE</span><h3 style="font-size:24px;font-weight:800">Motion that keeps players watching.</h3></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta" data-reveal>
+        <div>
+          <span class="kicker"><i></i>Available for Q1 2027</span>
+          <h2 style="margin-top:16px">Got a game that needs motion?</h2>
+          <p style="color:var(--muted);margin-top:8px;max-width:44ch">Tell us about the build, the deadline and the style. We reply within one business day.</p>
+        </div>
+        <a class="btn btn-accent" href="mailto:hello@frameshift.studio">Start a project</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%">
+    <span>&copy; 2026 FRAMESHIFT. All rights reserved.</span>
+    <span><a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('loaded');
+requestAnimationFrame(function(){document.documentElement.classList.add('loaded')});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el)});
+document.querySelectorAll('[data-count]').forEach(function(el){
+  var target=+el.getAttribute('data-count'),seen=false;
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting&&!seen){seen=true;var t0=null;
+      function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/900,1);p=1-Math.pow(1-p,3);
+        el.textContent=Math.round(target*p)+(p===1&&target>=100?'+':'');if(p<1)requestAnimationFrame(step)}
+      requestAnimationFrame(step);o.unobserve(el)}})},{threshold:.5});
+  o.observe(el)});
+</script>
+</body>
+</html>
