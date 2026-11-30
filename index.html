@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FRAMESHIFT — Motion Design for Games</title>
 <meta name="description" content="FRAMESHIFT is a motion design studio for games: trailers, UI animation, cinematics and broadcast packages.">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -114,7 +115,7 @@ h2{font-size:clamp(28px,4.5vw,44px);font-weight:800;letter-spacing:-.02em;line-h
 footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a:hover{color:var(--text)}
 /* reveal */
-[data-reveal]{opacity:0;transform:translateY(24px);transition:opacity var(--enter) var(--ease),transform var(--enter) var(--ease);transition-delay:calc(var(--d,0)*60ms)}
+.js [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity var(--enter) var(--ease),transform var(--enter) var(--ease);transition-delay:calc(var(--d,0)*60ms)}
 [data-reveal].in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
